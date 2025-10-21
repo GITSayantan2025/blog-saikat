@@ -78,7 +78,7 @@ app.post("/login", async (req, res) => {
         });
         return;
     }
-    const token = jwt.sign({ userId: user.id }, JWT_SECRET);
+    const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: "1h" });
     res.json({
         message: "Login successful",
         token: token,

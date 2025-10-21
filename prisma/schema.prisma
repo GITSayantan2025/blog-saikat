@@ -45,7 +45,7 @@ model Comment{
   updated_at    DateTime        @updatedAt
 
   author_id     String
-  athor         User            @relation(fields: [author_id],references: [id])
+  author         User            @relation(fields: [author_id],references: [id])
   post_id       String
   post          Post            @relation(fields: [post_id],references: [id])
 }

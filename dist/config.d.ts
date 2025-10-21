@@ -1,2 +1,2 @@
-export declare const JWT_SECRET = "gkruivnfvkrsfvhnsfkv,fvjsdk.x";
+export declare const JWT_SECRET: string;
 //# sourceMappingURL=config.d.ts.map

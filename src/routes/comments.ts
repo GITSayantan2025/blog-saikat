@@ -32,7 +32,7 @@ router.post("/comments", middleware, async (req, res) => {
         content: content,
         author_id: req.userId as string,
       },
-      include:{athor:true}
+      include:{author:true}
     });
 
     res.status(201).json({ message: "Comment created", commentId: comment.id });
@@ -46,7 +46,7 @@ router.get("/comments", middleware, async (req, res) => {
   try {
     const allComments = await Client.comment.findMany({
       select: {
-        athor: {
+        author: {
           select: {
             id: true,
             username: true,
@@ -86,7 +86,7 @@ router.get("/post/:postId", middleware, async (req, res) => {
     const comments = await Client.comment.findMany({
       where: { post_id: postId },
       include: {
-        athor: {
+        author: {
           select: { id: true, username: true, email: true },
         },
       },
